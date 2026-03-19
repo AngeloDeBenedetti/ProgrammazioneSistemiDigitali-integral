@@ -8,7 +8,7 @@
 #include <stdio.h> 
 #include <stdlib.h> 
 #include <string.h>
-#include <mathf.h>
+#include "mathf.h"
 
 /*! \brief computes the output value of a polynomial
             \param coeff coefficients of the polynomial (pointer to) 

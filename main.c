@@ -2,7 +2,7 @@
 	\brief Numerical integration of a polynomial
 	\author Angelo De Benedetti
 
-	first version of this software; all the functions are in this file  
+	second version of the sotware, only the main is in here  
 */
 
 /*! \mainpage 
@@ -20,7 +20,7 @@
 #include <stdio.h> 
 #include <stdlib.h> 
 #include <string.h>
-#include <mathf.h>
+#include "mathf.h"
 
 
 int main() {
