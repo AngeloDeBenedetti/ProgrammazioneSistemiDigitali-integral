@@ -53,6 +53,15 @@ return 1;
 
 }
 
+/*! @brief Reads the given file and sets all the variables for the integral calculations.
+	@param fPtr pointer to FILE struct  
+	@param pf pointer to poly struct.
+	@param xinf lower extreme of integratiom
+	@param xsup higher extreme of integration
+	@param intervals number of intervals we want to consider in the integration 
+	@return 1 means that everyting is ok, -1 means that something went wrong ( no good )
+*/
+
 int ReadConfigFile(FILE* fPtr, poly_s* pf, float* xinf, float* xsup, int* intervals) {
 	
 	char str[STRL]; /*stringa che conterrà almeno la prima riga del file*/
@@ -75,18 +84,11 @@ int ReadConfigFile(FILE* fPtr, poly_s* pf, float* xinf, float* xsup, int* interv
 	/*first line of the file: coefficients of the polynom, from lowest to highest*/
 	if (fgets(str,STRL,fPtr) != NULL) { /*la funzione fgets legge una riga lunga massimo STRL-1 dal fìle fPtr e restituisce l'inizio del buffer*/
 		str[strcspn(str, "\n")] = 0; /* removing end of line */
-		/*qua dentro mi serve il codice che prenda la prima riga e traduca la polinomiale nella struct apposta*/
-		float value=0;
-		int offset=0; /*offset mi servirà a saltare fino al prossimo elemento*/
-		int read_chars=0;
-
-		while(sscanf(str + offset, "%f%n", &value, &read_chars) == 1)/*uso un ciclo while per iterare la funzioe di sscanf, che altrimenti non potrei usare*/
+		if(ParseLine(pf,str) == -1)
 		{
-			pf->coeffs = realloc(pf->coeffs, (pf->degree + 1) * sizeof(float));/*in questo modo alla prima it. creo spazio memoria, e dopo la allungo a piacimento*/
-			pf->coeffs[pf->degree++]= value;/*l'incremento avviene dopo l'aggiornamento del valore*/
-			offset += read_chars;/*l'offset mi servirà per passare al coefficiente successivo*/
-		}/*ora la mia polinomiale dovrebbe essere salvata come struct*/
-		
+			printf("Something went wrong reading the polynomial!/n");
+			return -1;
+		}		
 	}
 	else {
 		printf("\n ReadConfigFile - ");
