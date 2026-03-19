@@ -14,7 +14,7 @@
 #include <string.h>
 #include "structs.h"
 
-
+const char* FilePath = "Polynomial";
 
 FILE* OpenFile(char* filePath);
 int CloseFile(FILE* fPtr);
