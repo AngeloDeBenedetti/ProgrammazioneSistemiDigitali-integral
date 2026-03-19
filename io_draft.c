@@ -55,9 +55,10 @@ return 1;
 
 int ReadConfigFile(FILE* fPtr, poly_s* pf, float* xinf, float* xsup, int* intervals) {
 	
-	char str[STRL]; 
+	char str[STRL]; /*stringa che conterrà almeno la prima riga del file*/
 	int rv;
 	
+	/*controllo che sia il file sia la polinomiale siano state processate correttamente*/
 	if (fPtr == NULL) {
 		printf("\n ReadConfigFile - ");
         printf("NULL File Pointer \n");
@@ -66,16 +67,26 @@ int ReadConfigFile(FILE* fPtr, poly_s* pf, float* xinf, float* xsup, int* interv
 	
 	if (pf == NULL) {
 		printf("\n ReadConfigFile - ");
-        printf("NULL Pointer \n");
+        printf("NULL poly Pointer \n");
         return -1;
 	}
 	
 	
-	/*first line of the file: coefficients of the polynom*/
-	if (fgets(str,STRL,fPtr) != NULL) {
+	/*first line of the file: coefficients of the polynom, from lowest to highest*/
+	if (fgets(str,STRL,fPtr) != NULL) { /*la funzione fgets legge una riga lunga massimo STRL-1 dal fìle fPtr e restituisce l'inizio del buffer*/
 		str[strcspn(str, "\n")] = 0; /* removing end of line */
+		/*qua dentro mi serve il codice che prenda la prima riga e traduca la polinomiale nella struct apposta*/
+		float value=0;
+		int offset=0; /*offset mi servirà a saltare fino al prossimo elemento*/
+		int read_chars=0;
+
+		while(sscanf(str + offset, "%f%n", &value, &read_chars) == 1)/*uso un ciclo while per iterare la funzioe di sscanf, che altrimenti non potrei usare*/
+		{
+			pf->coeffs = realloc(pf->coeffs, (pf->degree + 1) * sizeof(float));/*in questo modo alla prima it. creo spazio memoria, e dopo la allungo a piacimento*/
+			pf->coeffs[pf->degree++]= value;/*l'incremento avviene dopo l'aggiornamento del valore*/
+			offset += read_chars;/*l'offset mi servirà per passare al coefficiente successivo*/
+		}/*ora la mia polinomiale dovrebbe essere salvata come struct*/
 		
-		/* PUT YOUR CODE HERE */
 	}
 	else {
 		printf("\n ReadConfigFile - ");
@@ -83,14 +94,19 @@ int ReadConfigFile(FILE* fPtr, poly_s* pf, float* xinf, float* xsup, int* interv
         return -1;
 	}
 	
-	/*second line of the file: interval of integration*/
-	
-	/* PUT YOUR CODE HERE */
+	/*second line of the file: interval of integration, a sto giro so quanti elementi avrò, due, per massimo e minimo*/
+	if (fgets(str,STRL,fPtr) != NULL) { 
+		str[strcspn(str, "\n")] = 0;
+		sscanf(str, "%f %f", xinf, xsup);
+	}
 	/* suggestion: you may use sscanf to parse the line */
 	
-	/*third line of the file: number of subintervals*/
+	/*third line of the file: number of subintervals, stessa cosa ma non posso accettare un float*/
 	
-	/* PUT YOUR CODE HERE */
+	if (fgets(str,STRL,fPtr) != NULL) { 
+		str[strcspn(str, "\n")] = 0;
+		sscanf(str, "%i", intervals);
+	}
 	/* suggestion: you may use sscanf to parse the line */
 	
 	return 1; 
