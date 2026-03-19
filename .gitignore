@@ -3,3 +3,4 @@ compiler/
 *.exe
 html/
 latex/
+*ghc
